@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给你的一份惊喜</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #9b59b6; /* 紫色 */
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #3498db; /* 蓝色 */
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        /* 玫瑰花动画 */
+        .rose {
+            position: absolute;
+            top: -50px;
+            font-size: 30px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button id="yesBtn">yes</button>
+        <button id="noBtn">no</button>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        // “No” 按钮点击逻辑
+        noBtn.onclick = function() {
+            noClickCount++;
+            
+            if (noClickCount >= 4) {
+                noBtn.style.display = 'none';
+                // 此时Yes按钮再变大最后一次
+                yesScale *= 2;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            } else {
+                // 蓝色缩小一倍 (0.5)
+                noScale *= 0.5;
+                // 紫色变大一倍 (2)
+                yesScale *= 2;
+                
+                noBtn.style.transform = `scale(${noScale})`;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            }
+        };
+
+        // “Yes” 按钮点击逻辑
+        yesBtn.onclick = function() {
+            noBtn.style.display = 'none';
+            startRoseRain();
+        };
+
+        // 玫瑰花雨逻辑
+        function startRoseRain() {
+            setInterval(() => {
+                const rose = document.createElement('div');
+                rose.classList.add('rose');
+                rose.innerHTML = '🌹'; // 玫瑰花表情
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.animationDuration = (Math.random() * 2 + 3) + 's'; // 3-5秒飘落
+                rose.style.opacity = Math.random();
+                rose.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                
+                document.body.appendChild(rose);
+
+                // 动画结束后移除元素，防止页面卡顿
+                setTimeout(() => {
+                    rose.remove();
+                }, 5000);
+            }, 100); // 每100毫秒生成一朵
+        }
+    </script>
+</body>
+</html>
